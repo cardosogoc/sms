@@ -11,6 +11,8 @@ API desenvolvida com **Java e Spring Boot** para envio e consulta de SMS.
 - Lombok
 - MapStruct
 - Gradle
+- GlobalExeptionalHandler
+- Exceptions
 
 ## Endpoints
 
@@ -42,6 +44,11 @@ Durante a consulta, os SMS com status `ENVIADO` são atualizados para `RECEBIDO`
       "status": "RECEBIDO",
       "sentAt": "26-08-2026 13:00:00"
     }
+
+
+## Tratamento de exceções
+
+A aplicação possui um **GlobalExceptionHandler** para centralizar o tratamento das exceções e retornar respostas HTTP adequadas para cada situação.
 
 ## Executando o projeto
 
