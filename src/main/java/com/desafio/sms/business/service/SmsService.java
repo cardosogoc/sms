@@ -4,6 +4,7 @@ import com.desafio.sms.business.mapper.SmsMapper;
 import com.desafio.sms.business.record.SmsRecord;
 import com.desafio.sms.infrastructure.entity.SmsEntity;
 import com.desafio.sms.infrastructure.enums.StatusSms;
+import com.desafio.sms.infrastructure.exceptions.ResourceNotFoundException;
 import com.desafio.sms.infrastructure.repository.SmsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -38,6 +39,10 @@ public class SmsService {
         LocalDateTime limite = agora.minusHours(24);
 
         List<SmsEntity> sms = repository.findBySentAtBetween(limite, agora);
+
+        if (sms.isEmpty()) {
+            throw new ResourceNotFoundException("Nenhum SMS encontrado no período de 24 horas");
+        }
 
         sms.forEach(entity -> {
             if (entity.getStatus() == StatusSms.ENVIADO) {
